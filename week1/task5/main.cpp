@@ -1,18 +1,72 @@
 ﻿#include <iostream>
+#include "TaskStatus.h"
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-int main()
-{
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
 
-    for (int i = 1; i <= 5; i++)
-    {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
-    }
+// Принимаем словарь по значению, чтобы иметь возможность
+// обращаться к отсутствующим ключам с помощью [] и получать 0,
+// не меняя при этом исходный словарь
+void PrintTasksInfo(TasksInfo tasks_info) {
+    std::cout << tasks_info[TaskStatus::NEW] << " new tasks" <<
+        ", " << tasks_info[TaskStatus::IN_PROGRESS] << " tasks in progress" <<
+        ", " << tasks_info[TaskStatus::TESTING] << " tasks are being tested" <<
+        ", " << tasks_info[TaskStatus::DONE] << " tasks are done" << std::endl;
+}
+
+int main() {
+    TeamTasks tasks;
+    auto person = "Ilia";
+    tasks.AddNewTask(person);
+    tasks.PerformPersonTasks(person, 1);
+    tasks.PerformPersonTasks(person, 1);
+    tasks.PerformPersonTasks(person, 1);
+
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+    tasks.PerformPersonTasks(person, 4);
+    tasks.PerformPersonTasks(person, 4);
+
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+    tasks.PerformPersonTasks(person, 2);
+
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+    tasks.AddNewTask(person);
+
+    std::cout << "Ilia's tasks: ";
+    PrintTasksInfo(tasks.GetPersonTasksInfo(person));
+
+    TasksInfo updated_tasks, untouched_tasks;
+    std::tie(updated_tasks, untouched_tasks) = tasks.PerformPersonTasks(person, 4);
+    std::cout << "Ilia's tasks: ";
+    PrintTasksInfo(tasks.GetPersonTasksInfo(person));
+    std::cout << "Ilia's tasks updated tasks: ";
+    PrintTasksInfo(updated_tasks);
+    std::cout << "Ilia's tasks untouched tasks: ";
+    PrintTasksInfo(untouched_tasks);
+
+    // std::cout << "Ilia's tasks: ";
+    // PrintTasksInfo(tasks.GetPersonTasksInfo("Ilia"));
+    // std::cout << "Ivan's tasks: ";
+    // PrintTasksInfo(tasks.GetPersonTasksInfo("Ivan"));
+    //
+    // TasksInfo updated_tasks, untouched_tasks;
+    //
+    // tie(updated_tasks, untouched_tasks) =
+    //     tasks.PerformPersonTasks("Ivan", 2);
+    // std::cout << "Updated Ivan's tasks: ";
+    // PrintTasksInfo(updated_tasks);
+    // std::cout << "Untouched Ivan's tasks: ";
+    // PrintTasksInfo(untouched_tasks);
+    //
+    // tie(updated_tasks, untouched_tasks) =
+    //     tasks.PerformPersonTasks("Ivan", 2);
+    // std::cout << "Updated Ivan's tasks: ";
+    // PrintTasksInfo(updated_tasks);
+    // std::cout << "Untouched Ivan's tasks: ";
+    // PrintTasksInfo(untouched_tasks);
 
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }

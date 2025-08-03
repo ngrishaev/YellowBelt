@@ -1,18 +1,22 @@
-﻿#include <iostream>
+﻿#include <cstdint>
+#include <iostream>
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 int main()
 {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    int16_t numberOfBlocks;
+    std::cin >> numberOfBlocks;
+    uint16_t density;
+    std::cin >> density;
 
-    for (int i = 1; i <= 5; i++)
+    int16_t width, height, depth;
+    int64_t totalMass = 0;
+    for (int i = 0; i < numberOfBlocks; i++)
     {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+        std::cin >> width >> height >> depth;
+        totalMass += static_cast<int64_t>(width) * height * depth * density;
     }
 
+    std::cout << totalMass << std::endl;
+
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }

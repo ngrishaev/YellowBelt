@@ -1,18 +1,104 @@
-﻿#include <iostream>
+﻿#include <algorithm>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <vector>
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-int main()
+enum class Lang {
+    DE, FR, IT
+  };
+
+struct Region {
+    std::string std_name;
+    std::string parent_std_name;
+    std::map<Lang, std::string> names;
+    std::int64_t population;
+};
+
+bool operator == (const Region& lhs, const Region& rhs)
 {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    const auto& lhs_key = std::tie(lhs.std_name, lhs.parent_std_name, lhs.population, lhs.names.at(Lang::DE), lhs.names.at(Lang::FR), lhs.names.at(Lang::IT));
+    const auto& rhs_key = std::tie(rhs.std_name, rhs.parent_std_name, rhs.population, rhs.names.at(Lang::DE), rhs.names.at(Lang::FR), rhs.names.at(Lang::IT));
+    return lhs_key == rhs_key;
+}
 
-    for (int i = 1; i <= 5; i++)
+bool operator < (const Region& lhs, const Region& rhs)
+{
+    const auto& lhs_key = std::tie(lhs.std_name, lhs.parent_std_name, lhs.population, lhs.names.at(Lang::DE), lhs.names.at(Lang::FR), lhs.names.at(Lang::IT));
+    const auto& rhs_key = std::tie(rhs.std_name, rhs.parent_std_name, rhs.population, rhs.names.at(Lang::DE), rhs.names.at(Lang::FR), rhs.names.at(Lang::IT));
+    return lhs_key < rhs_key;
+}
+
+
+int FindMaxRepetitionCount(const std::vector<Region>& regions)
+{
+    std::map<Region, int> counts;
+    for (const auto& region : regions)
     {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+        counts[region]++;
     }
 
+    return std::ranges::max_element(counts,[](const auto& lhs, const auto& rhs) { return lhs.second < rhs.second; })->second;
+}
+
+int main() {
+    std::cout << FindMaxRepetitionCount({
+        {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Russia",
+            "Eurasia",
+            {{Lang::DE, "Russland"}, {Lang::FR, "Russie"}, {Lang::IT, "Russia"}},
+            89
+        }, {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Russia",
+            "Eurasia",
+            {{Lang::DE, "Russland"}, {Lang::FR, "Russie"}, {Lang::IT, "Russia"}},
+            89
+        },
+    }) << std::endl;
+
+    std::cout << FindMaxRepetitionCount({
+        {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Russia",
+            "Eurasia",
+            {{Lang::DE, "Russland"}, {Lang::FR, "Russie"}, {Lang::IT, "Russia"}},
+            89
+        }, {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou deux"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Moscow",
+            "Toulouse",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            89
+        }, {
+            "Moscow",
+            "Russia",
+            {{Lang::DE, "Moskau"}, {Lang::FR, "Moscou"}, {Lang::IT, "Mosca"}},
+            31
+        },
+    }) << std::endl;
+
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }

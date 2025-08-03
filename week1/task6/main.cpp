@@ -1,18 +1,66 @@
 ﻿#include <iostream>
+#include <map>
+#include <vector>
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-int main()
+template<typename Key, typename Value> std::map<Key, Value> operator* (const std::map<Key, Value>& m1, const std::map<Key, Value>& m2);
+template<typename T> std::vector<T> operator* (const std::vector<T>& v1, const std::vector<T>& v2);
+template<typename First, typename Second> std::pair<First, Second> operator* (const std::pair<First, Second>& p1, const std::pair<First, Second>& p2);
+
+template<typename T>
+T Sqr(T x)
 {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    return x * x;
+}
 
-    for (int i = 1; i <= 5; i++)
+template<typename First, typename Second>
+std::pair<First, Second> operator* (
+    const std::pair<First, Second>& p1,
+    const std::pair<First, Second>& p2)
+{
+    return std::make_pair(p1.first * p2.first, p1.second * p2.second);
+}
+
+template<typename T>
+std::vector<T> operator* (const std::vector<T>& v1, const std::vector<T>& v2)
+{
+    std::vector<T> result(v1.size());
+    for (int i = 0; i < v1.size(); ++i)
     {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+        result[i] = v1[i] * v2[i];
     }
 
+    return result;
+}
+
+template<typename Key, typename Value>
+std::map<Key, Value> operator* (const std::map<Key, Value>& m1, const std::map<Key, Value>& m2)
+{
+    std::map<Key, Value> result;
+
+    for (const auto& [key, value] : m1)
+    {
+        result[key] = m1.at(key) * m2.at(key);
+    }
+
+    return result;
+}
+
+int main()
+{
+    std::vector<int> v = {1, 2, 3};
+    std::cout << "vector:";
+    for (int x : Sqr(v)) {
+        std::cout << ' ' << x;
+    }
+    std::cout << std::endl;
+
+    std::map<int, std::pair<int, int>> map_of_pairs = {
+        {4, {2, 2}},
+        {7, {4, 3}}
+    };
+    std::cout << "map of pairs:" << std::endl;
+    for (const auto& x : Sqr(map_of_pairs)) {
+        std::cout << x.first << ' ' << x.second.first << ' ' << x.second.second << std::endl;
+    }
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
